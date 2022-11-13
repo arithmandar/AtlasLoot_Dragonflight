@@ -2,6 +2,10 @@
 Revision History:
 =================
 
+* v1.01 (Nov. 13, 2022)
+==========================
+- Added full classes full slots' item drops
+
 * v1.00 (Nov. 13, 2022)
 ==========================
 - Initial version to support WoW 10.0.0 / AtlasLoot_Enhanced v8.13.02
