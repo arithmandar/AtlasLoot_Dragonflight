@@ -1,0 +1,10 @@
+package-as: AtlasLoot_Dragonflight
+
+manual-changelog:
+    filename: Revision.txt
+    markup-type: plain
+
+license-output: LICENSE.txt
+
+enable-nolib-creation: no
+
