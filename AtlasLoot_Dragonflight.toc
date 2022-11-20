@@ -39,4 +39,5 @@
 ## X-AtlasLoot-LootModule: 1
 ## X-AtlasLoot-ModuleName: Dragonflight
 
-data.lua
+Core\Core.lua
+Core\Instance.lua
