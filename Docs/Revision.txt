@@ -2,6 +2,10 @@
 Revision History:
 =================
 
+* v1.03 (Dec. 04, 2022)
+==========================
+- Added mounts
+
 * v1.02 (Nov. 20, 2022)
 ==========================
 - ToC update to support WoW 10.0.2
