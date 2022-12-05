@@ -1,0 +1,551 @@
+-- $Id$
+-----------------------------------------------------------------------
+-- Upvalued Lua API.
+-----------------------------------------------------------------------
+local _G = getfenv(0)
+local select = _G.select
+local string = _G.string
+local format = string.format
+
+-- WoW
+
+-- ----------------------------------------------------------------------------
+-- AddOn namespace.
+-- ----------------------------------------------------------------------------
+local _, private = ...
+local AtlasLoot = _G.AtlasLoot
+local data = private.data
+local AL = AtlasLoot.Locales
+
+local NORMAL_DIFF = data:AddDifficulty(AL["Normal"], "n", {
+	Item = {
+		item1bonus = "Scaling",
+		addDifficultyBonus = true,
+	},
+}, 1)
+local ALLIANCE_DIFF = data:AddDifficulty(FACTION_ALLIANCE, "alliance", nil, 1)
+local HORDE_DIFF = data:AddDifficulty(FACTION_HORDE, "horde", nil, 1)
+
+local NORMAL_ITTYPE = data:AddItemTableType("Item", "Item")
+local I_A_ITTYPE  = data:AddItemTableType("Item", "Achievement")
+local PRICE_EXTRA_ITTYPE = data:AddExtraItemTableType("Price")
+local QUEST_EXTRA_ITTYPE = data:AddExtraItemTableType("Quest")
+
+local COLLECTION_CONTENT = data:AddContentType(AL["Collections"], ATLASLOOT_COLLECTION_COLOR)
+--local FACTION_CONTENT = data:AddContentType(AL["Factions"], ATLASLOOT_FACTION_COLOR)
+--local MOUNT_CONTENT = data:AddContentType(AL["Mounts"], ATLASLOOT_COLLECTION_COLOR)
+
+-- /////////////////////////////////
+-- Faction
+-- /////////////////////////////////
+--[[
+	-- rep info ("f1435rep3" = Unfriendly rep @ Shado-Pan Assault)
+	1. Hated
+	2. Hostile
+	3. Unfriendly
+	4. Neutral
+	5. Friendly
+	6. Honored
+	7. Revered
+	8. Exalted
+	-- if rep index is in between 11 and 16, means it has friendship reputation
+]]
+--[[
+data["DRAGONFACTIONS"] = {
+	name = FACTION ,
+	ContentType = FACTION_CONTENT,
+	items = { 
+		{ -- The Ascended
+			FactionID = 2407,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2407rep5" }, -- Friendly
+				{ 2, 173051, }, -- Contract: The Ascended
+				{ 3, 183098, [PRICE_EXTRA_ITTYPE] = "money:760" }, -- Technique: Codex of the Still Mind
+				
+				{ 5, "f2407rep6" }, -- Honored
+				{ 6, 184756, [PRICE_EXTRA_ITTYPE] = "money:1816968" }, -- Smoothed Loop of Contemplation
+				{ 7, 183094, [PRICE_EXTRA_ITTYPE] = "money:199500" }, -- Plans: Shadowsteel Helm
+				
+				{ 9, "f2407rep7" }, -- Revered
+				{ 10, 183103, [PRICE_EXTRA_ITTYPE] = "money:17650000" }, -- Technique: Contract: The Ascended
+				{ 11, 184732, [PRICE_EXTRA_ITTYPE] = "money:1556738" }, -- Manacles of Burden
+				{ 12, 184734, [PRICE_EXTRA_ITTYPE] = "money:1567831" }, -- Bracers of Regret
+				{ 13, 184735, [PRICE_EXTRA_ITTYPE] = "money:1573227" }, -- Wristclasps of Shame
+				{ 14, 184733, [PRICE_EXTRA_ITTYPE] = "money:1562284" }, -- Wristclamps of Remorse
+				
+				{ 16, "f2407rep8" }, -- Exalted
+				{ 17, 184351, [PRICE_EXTRA_ITTYPE] = "money:12500000" }, -- Illusion: Devoted Spirit
+				{ 18, 183097, [PRICE_EXTRA_ITTYPE] = "money:38" }, -- Schematic: PHA7-YNX
+				{ 19, 184729, [PRICE_EXTRA_ITTYPE] = "money:3091417" }, -- Masque of the Path
+				{ 20, 184728, [PRICE_EXTRA_ITTYPE] = "money:3080285" }, -- Casque of the Path
+				{ 21, 184730, [PRICE_EXTRA_ITTYPE] = "money:3102549" }, -- Cowl of the Path
+				{ 22, 184731, [PRICE_EXTRA_ITTYPE] = "money:3113380" }, -- Gorget of the Path
+				{ 23, 178991, [PRICE_EXTRA_ITTYPE] = "money:95000" }, -- Tabard of the Ascended
+			},
+		},
+	}
+}
+]]
+--@do-not-package@
+data["FACTIONS"] = {
+	name = FACTION ,
+	ContentType = COLLECTION_CONTENT,
+	items = { 
+
+		{ -- Maruuk Centaur
+			FactionID = 2503,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{  1, "f2503rep5" }, -- Friendly
+				{  2, 191547, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Recipe: Alacritous Alchemist Stone
+				{  3, 191588, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Recipe: Exultant Incense
+				{  4, 193618, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150:ResilientLeatherr:20:IridescentPlume:5" }, -- Hoofhelper
+				{  5, 193870, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Pattern: Allied Legguards of Sansok Khan
+				{  6, 193878, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Pattern: Ancestor's Dew Drippers
+				{  7, 194099, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:30" }, -- Shikaar Hunting Horn
+				{  8, 194477, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Runeaxe
+				{  9, 194478, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Facesmasher
+				{ 10, 194480, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Halberd
+				{ 11, 194497, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Khaz'gorite Skinning Knife
+				{ 12, 194499, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Khaz'gorite Leatherworker's Knife
+				{ 13, 197011, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:AwakenedAir:1" }, -- Cliffside Wylderdrake: Green Scales
+				{ 14, 197143, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:AwakenedAir:1" }, -- Highland Drake: Green Scales
+				{ 15, 197596, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Windborne Velocidrake: Horned Jaw
+				{ 16, 197610, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Windborne Velocidrake: Yellow Horns
+				{ 17, 197618, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Windborne Velocidrake: Long Snout
+				{ 18, 197623, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Windborne Velocidrake: Spiked Tail
+				{ 19, 197982, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Finished Prototype Explorer's Barding
+				{ 20, 198402, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:SereviteOre:2" }, -- Maruuk Cooking Pot
+				{ 21, 198457, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Masterwork Smock
+				{ 22, 198462, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Flameproof Apron
+				{ 23, 198463, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Expert Alchemist's Hat
+				{ 24, 198464, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Reinforced Pack
+				{ 25, 198713, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Prototype Explorer's Barding Framework
+				{ 26, 198902, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:25" }, -- Technique: Windborne Velocidrake: Black Fur
+				{ 27, 198937, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Technique: Contract: Maruuk Centaur
+				{ 28, 199813, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Chest - Sustained Strength
+				{ 29, 199814, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Boots - Plainsrunner's Breeze
+				{ 30, 200457, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Boots
+				{ 101, 200458, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Greaves
+				{ 102, 200459, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Slippers
+				{ 103, 200460, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Moccasins
+				{ 104, 200464, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Warrior's Chestplate
+				{ 105, 200465, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Harrier's Hauberk
+				{ 106, 200466, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Scout's Vest
+				{ 107, 200467, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Spiritual Vestments
+				{ 108, 200481, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:IridescentPlume:2:PrimalWool:3" }, -- Ohn'ir Midnight Helm
+				{ 109, 200482, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:IridescentPlume:2:PrimalWool:3" }, -- Shikaar Harrier's Visor
+				{ 110, 200483, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:SereviteOre:10:PrimalWool:3" }, -- Nokhud Battle Helm
+				{ 111, 200484, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:IridescentPlume:2:PrimalWool:3" }, -- Ohn'ir Dawnlight Hat
+				{ 112, 200485, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:IridescentPlume:2:PrimalWool:3" }, -- Ohn'ir Dusklight Cap
+				{ 113, 200486, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:IridescentPlume:2:PrimalWool:3" }, -- Ohn'ir Daylight Visor
+				{ 114, 200487, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:IridescentPlume:2:PrimalWool:3" }, -- Shikaar Hunter's Visor
+				{ 115, 200488, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:IridescentPlume:2:PrimalWool:3" }, -- Shikaar Huntmaster's Visor
+				{ 116, 200489, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:IridescentPlume:2:PrimalWool:3" }, -- Shikaar Scout's Visor
+				{ 117, 200490, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:SereviteOre:10:PrimalWool:3" }, -- Nokhud Reaver's Helm
+				{ 118, 200491, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:SereviteOre:10:PrimalWool:3" }, -- Nokhud Champion's Helm
+				{ 119, 200492, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:SereviteOre:10:PrimalWool:3" }, -- Nokhud Warlord's Helm
+				{ 120, 200550, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:DenseHide193217:2" }, -- Very Comfortable Pelt
+				{ 121, 200551, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:DenseHide193217:2" }, -- Comfortable Pile of Pelts
+				{ 122, 200613, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Aylaag Windstone Fragment
+				{ 123, 201323, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50:OccasionalSand:1" }, -- Essence of Awakening
+				
+				{ 201, "f2503rep6" }, -- Honored
+				
+				{ 301, "f2503rep7" }, -- Revered
+				
+				{ 401, "f2503rep8" }, -- Exalted
+			},
+		},
+		{ -- Dragonscale Expedition
+			FactionID = 2507,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2507rep5" }, -- Friendly
+				
+				{ 5, "f2507rep6" }, -- Honored
+				
+				{ 9, "f2507rep7" }, -- Revered
+				
+				{ 16, "f2507rep8" }, -- Exalted
+			},
+		},
+		{ -- Clan Shikaar
+			FactionID = 2509,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2509rep5" }, -- Friendly
+				
+				{ 5, "f2509rep6" }, -- Honored
+				
+				{ 9, "f2509rep7" }, -- Revered
+				
+				{ 16, "f2509rep8" }, -- Exalted
+			},
+		},
+		{ -- Valdrakken Accord
+			FactionID = 2510,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2510rep5" }, -- Friendly
+				
+				{ 5, "f2510rep6" }, -- Honored
+				
+				{ 9, "f2510rep7" }, -- Revered
+				
+				{ 16, "f2510rep8" }, -- Exalted
+			},
+		},
+		{ -- Iskaara Tuskarr
+			FactionID = 2511,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2511rep5" }, -- Friendly
+				
+				{ 5, "f2511rep6" }, -- Honored
+				
+				{ 9, "f2511rep7" }, -- Revered
+				
+				{ 16, "f2511rep8" }, -- Exalted
+			},
+		},
+		{ -- Clan Aylaag
+			FactionID = 2512,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2512rep5" }, -- Friendly
+				
+				{ 5, "f2512rep6" }, -- Honored
+				
+				{ 9, "f2512rep7" }, -- Revered
+				
+				{ 16, "f2512rep8" }, -- Exalted
+			},
+		},
+		{ -- Clan Ohn'ir
+			FactionID = 2513,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2513rep5" }, -- Friendly
+				
+				{ 5, "f2513rep6" }, -- Honored
+				
+				{ 9, "f2513rep7" }, -- Revered
+				
+				{ 16, "f2513rep8" }, -- Exalted
+			},
+		},
+		{ -- Clan Nokhud
+			FactionID = 2520,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2520rep5" }, -- Friendly
+				
+				{ 5, "f2520rep6" }, -- Honored
+				
+				{ 9, "f2520rep7" }, -- Revered
+				
+				{ 16, "f2520rep8" }, -- Exalted
+			},
+		},
+		{ -- Clan Teerai
+			FactionID = 2522,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2522rep5" }, -- Friendly
+				
+				{ 5, "f2522rep6" }, -- Honored
+				
+				{ 9, "f2522rep7" }, -- Revered
+				
+				{ 16, "f2522rep8" }, -- Exalted
+			},
+		},
+	}
+}
+--@end-do-not-package@
+
+data["MOUNTS"] = {
+	name = AL["Mounts"],
+	ContentType = COLLECTION_CONTENT,
+	TableType = NORMAL_ITTYPE,
+	items = 
+	{
+		{
+			name = AL["Mounts"],
+			[NORMAL_DIFF] = {
+				{  1, 192601, "mount" }, -- Loyal Magmammoth
+				{  2, 192761, "mount" }, -- Tamed Skitterfly
+				{  3, 192762, "mount" }, -- Azure Skitterfly
+				{  4, 192764, "mount" }, -- Verdant Skitterfly
+				{  5, 192775, "mount" }, -- Stormhide Salamanther
+				{  6, 192777, "mount" }, -- Magmashell
+				{  7, 192779 }, -- Scorchpath
+				{  8, 192784, "mount" }, -- Shellack
+				{  9, 192786, [PRICE_EXTRA_ITTYPE] = "magmote:1000" }, -- Slumbering Worldsnail Shell
+				{ 10, 192791, "mount" }, -- Plainswalker Bearer
+--				{ 11, 192792 }, -- PH Thunder Lizard Green
+--				{ 12, 192793 }, -- PH Thunder Lizard Black
+--				{ 13, 192794 }, -- PH Thunder Lizard Blue
+--				{ 14, 192796 }, -- PH Thunder Lizard Light
+				{ 11, 192799, "mount" }, -- Lizi's Reins
+				{ 12, 192800 }, -- Skyskin Hornstrider
+--				{ 17, 192801 }, -- PH Primal Tallstrider White
+--				{ 18, 192802 }, -- PH Primal Tallstrider Black
+--				{ 19, 192803 }, -- PH Primal Tallstrider Red
+				{ 13, 192804 }, -- Restless Hornstrider
+				{ 14, 192806, "mount" }, -- Raging Magmammoth
+--				{ 22, 192807 }, -- PH Lava Mammoth Yellow
+				{ 15, 194034, "mount" }, -- Renewed Proto-Drake
+				{ 16, 194106, "mount" }, -- Highland Drake
+				{ 17, 194521, "mount" }, -- Cliffside Wylderdrake
+				{ 18, 194549, "mount" }, -- Windborne Velocidrake
+				{ 19, 194705, "mount" }, -- Highland Drake
+				{ 20, 198654, "mount" }, -- Otterworldly Ottuk Carrier
+				{ 21, 198808, "mount" }, -- Guardian Vorquin
+				{ 22, 198809, "mount" }, -- Armored Vorquin Leystrider
+				{ 23, 198810, "mount" }, -- Swift Armored Vorquin
+				{ 24, 198811, "mount" }, -- Majestic Armored Vorquin
+				{ 25, 198821, "mount" }, -- Divine Kiss of Ohn'ahra
+				{ 26, 198825, "mount" }, -- Zenet Hatchling
+				{ 27, 198870, "mount" }, -- Otto
+				{ 28, 198871, "mount" }, -- Iskaara Trader's Ottuk
+				{ 29, 198872, "mount" }, -- Brown Scouting Ottuk
+				{ 30, 198873, "mount" }, -- Ivory Trader's Ottuk
+				{ 101, 199412, "mount" }, -- Hailstorm Armoredon
+				{ 102, 200118, "mount" }, -- Yellow Scouting Ottuk
+				{ 103, 201425, "mount" }, -- Yellow War Ottuk
+				{ 104, 201426, "mount" }, -- Brown War Ottuk
+				{ 105, 201440, "mount" }, -- Reins of the Liberated Slyvern
+				{ 106, 201454, "mount" }, -- Temperamental Skyclaw
+				{ 107, 201702, "mount" }, -- Crimson Vorquin
+				{ 108, 201704, "mount" }, -- Sapphire Vorquin
+				{ 109, 201719, "mount" }, -- Obsidian Vorquin
+				{ 110, 201720, "mount" }, -- Bronze Vorquin
+				{ 111, 201788, "mount" }, -- Vicious Sabertooth
+				{ 112, 201789, "mount" }, -- Vicious Sabertooth
+				{ 113, 202086, "mount" }, -- Crimson Gladiator's Drake
+
+			},
+		},
+	},
+}
+
+data["TABARDS"] = {
+	name = AL["Tabards"],
+	ContentType = COLLECTION_CONTENT,
+	TableType = I_A_ITTYPE,
+	items = {
+		{ 
+			name = AL["Tabards"],
+			--CoinTexture = "Reputation",
+			[ALLIANCE_DIFF] = {
+				{ 1, 194675 }, -- Gilded Dracthyr's Tabard
+				{ 2, 198802, [PRICE_EXTRA_ITTYPE] = "money:10526315" }, -- Artisan's Consortium Tabard
+				{ 3, 198730 }, -- Dragonscale Expedition Tabard
+				{ 4, 198731 }, -- Iskaara Tuskarr Tabard
+				{ 5, 198732 }, -- Valdrakken Accord Tabard
+			},
+			[HORDE_DIFF] = {
+				GetItemsFromDiff = ALLIANCE_DIFF,
+				{ 1, 202197 }, -- Emboldened Dracthyr's Tabard
+			},
+		},
+	},
+}
+
+data["COMPANIONS"] = {
+	name = COMPANIONS ,
+	ContentType = COLLECTION_CONTENT,
+	TableType = I_A_ITTYPE,
+	items = {
+		{ 
+			name = COMPANIONS,
+			--CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{  1, 190583 }, -- Ichabod
+				{  2, 191126 }, -- Obsidian Whelpling
+				{  3, 191886, "pet3274" }, -- Alvin the Anvil
+				{  4, 191915 }, -- Time-Lost Feral Rabbit
+				{  5, 191930 }, -- Blue Phoenix Hatchling
+				{  6, 191932, "pet3262" }, -- Violet Violence
+				{  7, 191936, "pet3263" }, -- Secretive Frogduck
+				{  8, 191941, "pet3264" }, -- Crystalline Mini-Monster
+				{  9, 191946, "pet3265" }, -- Mister Muskoxeles
+				{ 10, 192459, "pet3270" }, -- Jean's Lucky Fish
+				{ 11, 193066, "pet3275" }, -- Chestnut
+				{ 12, 193068 }, -- Time-Lost Treeflitter
+				{ 13, 193071, "pet3278" }, -- Pistachio
+				{ 14, 193225, "pet3284" }, -- Whiskuk
+				{ 15, 193235 }, -- Scarlet Ottuk Pup
+				{ 16, 193363 }, -- Auburntusk Calf
+				{ 17, 193364 }, -- Time-Lost Baby Mammoth
+				{ 18, 193373 }, -- Phoenix Wishwing
+				{ 19, 193374 }, -- Crimson Phoenix Hatchling
+				{ 20, 193377 }, -- Time-Lost Phoenix Hatchling
+				{ 21, 193380 }, -- Pink Salamanther
+				{ 22, 193429 }, -- Time-Lost Salamanther
+				{ 23, 193484, "pet3302" }, -- Pilot
+				{ 24, 193571, "pet3303" }, -- Mallard Duckling
+				{ 25, 193572, "pet3306" }, -- Quack-E
+				{ 26, 193587 }, -- Time-Lost Duck
+				{ 27, 193614 }, -- Groundshaker
+				{ 28, 193618, "pet3317" }, -- Hoofhelper
+				{ 29, 193619, "pet3319" }, -- Yipper
+				{ 30, 193620 }, -- Time-Lost Slyvern
+				{ 101, 193834, "pet3321" }, -- Blackfeather Nester
+				{ 102, 193835 }, -- Brightfeather
+				{ 103, 193837, "pet3326" }, -- Backswimmer Timbertooth
+				{ 104, 193850 }, -- Time-Lost Timbertooth
+				{ 105, 193851 }, -- Purple Frillfish
+				{ 106, 193852, "pet3269" }, -- Azure Frillfish
+				{ 107, 193853 }, -- Emerald Frillfish
+				{ 108, 193854 }, -- Blue Vorquin Foal
+				{ 109, 193855 }, -- Time-Lost Vorquin Foal
+				{ 110, 193885, "pet3345" }, -- Jeweled Amber Whelpling
+				{ 111, 193886, "pet3344" }, -- Jeweled Sapphire Whelpling
+				{ 112, 193887, "pet3346" }, -- Jeweled Ruby Whelpling
+				{ 113, 193888, "pet3347" }, -- Jeweled Emerald Whelpling
+				{ 114, 193889, "pet3256" }, -- Jeweled Onyx Whelpling
+				{ 115, 193908 }, -- Sapphire Crystalspine
+				{ 116, 194098, "pet3350" }, -- Lord Basilton
+				{ 117, 198353 }, -- Shiverweb Egg
+				{ 118, 198622 }, -- Spyragos
+				{ 119, 198725, "pet3381" }, -- Gray Marmoni
+				{ 120, 198726, "pet3380" }, -- Black Skitterbug
+				{ 121, 199109, "pet3348" }, -- Primal Stormling
+				{ 122, 199172, "pet3309" }, -- Viridescent Duck
+				{ 123, 199175, "pet3316" }, -- Lubbins
+				{ 124, 199326, "pet3376" }, -- Chip
+				{ 125, 199688, "pet3279" }, -- Bronze Racing Enthusiast
+				{ 126, 199757, "pet3378" }, -- Magic Nibbler
+				{ 127, 199758, "pet3379" }, -- Crimson Proto-Whelp
+				{ 128, 199916, "pet3365" }, -- Roseate Hopper
+				{ 129, 200114, "pet3382" }, -- Stormie
+				{ 130, 200173, "pet3287" }, -- Ghostflame
+				{ 201, 200183, "pet3355" }, -- Echo of the Cave
+				{ 202, 200255, "pet3289" }, -- Echo of the Inferno
+				{ 203, 200260, "pet3299" }, -- Echo of the Depths
+				{ 204, 200263, "pet3310" }, -- Echo of the Heights
+				{ 205, 200276, "pet3311" }, -- Ohuna Companion
+				{ 206, 200290, "pet3325" }, -- Bakar Companion
+				{ 207, 200479, "pet3390" }, -- Sophic Amalgamation
+				{ 208, 200519, "pet3286" }, -- Mister Toots
+				{ 209, 200872, "pet3405" }, -- Living Mud Mask
+				{ 210, 200874, "pet3406" }, -- Lady Feathersworth
+				{ 211, 200927, "pet3408" }, -- Petal
+				{ 212, 200930, "pet3414" }, -- Obsidian Proto-Whelp
+				{ 213, 201260, "pet3410" }, -- Dust Spirit
+				{ 214, 201261, "pet3411" }, -- Blaze Spirit
+				{ 215, 201262, "pet3412" }, -- Gale Spirit
+				{ 216, 201265, "pet3409" }, -- Tide Spirit
+				{ 217, 201441, "pet3407" }, -- Scout
+				{ 218, 201463, "pet3415" }, -- Cubbly
+				{ 219, 201703, "pet3417" }, -- Pinkie
+				{ 220, 201707, "pet3416" }, -- Troubled Tome
+				{ 221, 201838 }, -- Snowclaw Cub
+				{ 222, 202085 }, -- Bugbiter Tortoise
+			},
+		},
+	},
+}
+
+data["TOYS"] = {
+	name = TOY,
+	ContentType = COLLECTION_CONTENT,
+	TableType = I_A_ITTYPE,
+	items = {
+		{ 
+			name = TOY,
+			--CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1 , 191891 }, -- Professor Chirpsnide's Im-PECK-able Harpy Disguise
+				{ 2 , 192443 }, -- Element-Infused Rocket Helmet
+				{ 3 , 192495 }, -- Malfunctioning Stealthman 54
+				{ 4 , 193032 }, -- Jeweled Offering
+				{ 5 , 193033 }, -- Convergent Prism
+				{ 6 , 193476 }, -- Gnoll Tent
+				{ 7 , 193478 }, -- Tuskarr Beanbag
+				{ 8 , 194052 }, -- Forlorn Funeral Pall
+				{ 9 , 194056 }, -- Duck-Stuffed Duck Lovie
+				{ 10, 194057 }, -- Cushion of Time Travel
+				{ 11, 194058 }, -- Cold Cushion
+				{ 12, 194059 }, -- Market Tent
+				{ 13, 194060 }, -- Dragonscale Expedition's Expedition Tent
+				{ 14, 194885 }, -- Ohuna Perch
+				{ 15, 197719 }, -- Artisan's Sign
+				{ 16, 197961 }, -- Whelps on Strings
+				{ 17, 197986 }, -- Murglasses
+				{ 18, 198039 }, -- Rock of Appreciation
+				{ 19, 198090 }, -- Jar of Excess Slime
+				{ 20, 198156 }, -- Wyrmhole Generator
+				{ 21, 198173 }, -- Atomic Recalibrator
+				{ 22, 198206 }, -- Environmental Emulator
+				{ 23, 198227 }, -- Giggle Goggles
+				{ 24, 198264 }, -- Centralized Precipitation Emitter
+				{ 25, 198402 }, -- Maruuk Cooking Pot
+				{ 26, 198409 }, -- Personal Shell
+				{ 27, 198428 }, -- Tuskarr Dinghy
+				{ 28, 198474 }, -- Artist's Easel
+				{ 29, 198537 }, -- Taivan's Trumpet
+				{ 30, 198646 }, -- Ornate Dragon Statue
+				{ 101, 198720 }, -- Soft Purple Pillow
+				{ 102, 198721 }, -- Skinny Reliquary Pillow
+				{ 103, 198722 }, -- Small Triangular Pillow
+				{ 104, 198728 }, -- Explorer's League Banner
+				{ 105, 198729 }, -- Reliquary Banner
+				{ 106, 198827 }, -- Magical Snow Sled
+				{ 107, 198857 }, -- Lucky Duck
+				{ 108, 199337 }, -- Bag of Furious Winds
+				{ 109, 199554 }, -- S.E.A.T.
+				{ 110, 199649 }, -- Dragon Tea Set
+				{ 111, 199650 }, -- Whale Bone Tea Set
+				{ 112, 199767 }, -- Red Dragon Banner
+				{ 113, 199768 }, -- Black Dragon Banner
+				{ 114, 199769 }, -- Blue Dragon Banner
+				{ 115, 199770 }, -- Bronze Dragon Banner
+				{ 116, 199771 }, -- Green Dragon Banner
+				{ 117, 199892 }, -- Tuskarr Traveling Soup Pot
+				{ 118, 199894 }, -- Fisherman's Folly
+				{ 119, 199896 }, -- Rubbery Fish Head
+				{ 120, 199897 }, -- Blue-Covered Beanbag
+				{ 121, 199899 }, -- Iskaara Tug Sled
+				{ 122, 199902 }, -- Wayfinder's Compass
+				{ 123, 200116 }, -- Everlasting Horn of Lavaswimming
+				{ 124, 200142 }, -- Generous Goblin Grenade
+				{ 125, 200148 }, -- A Collection Of Me
+				{ 126, 200160 }, -- Notfar's Favorite Food
+				{ 127, 200178 }, -- Infected Ichor
+				{ 128, 200198 }, -- Primalist Prison
+				{ 129, 200249 }, -- Mage's Chewed Wand
+				{ 130, 200469 }, -- Khadgar's Disenchanting Rod
+				{ 201, 200550 }, -- Very Comfortable Pelt
+				{ 202, 200551 }, -- Comfortable Pile of Pelts
+				{ 203, 200597 }, -- Lover's Bouquet
+				{ 204, 200628 }, -- Somewhat-Stabilized Arcana
+				{ 205, 200630 }, -- Ohn'ir Windsage's Hearthstone
+				{ 206, 200631 }, -- Happy Tuskarr Palooza
+				{ 207, 200636 }, -- Primal Invocation Quintessence
+				{ 208, 200640 }, -- Obsidian Egg Clutch
+				{ 209, 200707 }, -- Armoire of Endless Cloaks
+				{ 210, 200857 }, -- Talisman of Sargha
+				{ 211, 200869 }, -- Ohn Lite Branded Horn
+				{ 212, 200878 }, -- Wheeled Floaty Boaty Controller
+				{ 213, 200926 }, -- Compendium of Love
+				{ 214, 200960 }, -- Seed of Renewed Souls
+				{ 215, 200999 }, -- The Super Shellkhan Gang
+				{ 216, 201435 }, -- Shuffling Sands
+				{ 217, 201815 }, -- Cloak of Many Faces
+				{ 218, 201927 }, -- Gleaming Arcanocrystal
+				{ 219, 201933 }, -- Black Dragon's Challenge Dummy
+				{ 220, 202019 }, -- Golden Dragon Goblet
+				{ 221, 202021 }, -- Breaker's Flag of Victory
+				{ 222, 202022 }, -- Yennu's Kite
+				{ 223, 202042 }, -- Aquatic Shades
+				{ 224, 202711 }, -- Lost Compass
+			},
+		},
+	},
+}
+

@@ -31,7 +31,7 @@ end
 local NORMAL_ITTYPE = data:AddItemTableType("Item", "Item")
 
 local PRICE_EXTRA_ITTYPE = data:AddExtraItemTableType("Price")
-
+--@do-not-package@
 local PVP_CONTENT = data:AddContentType(AL["PvP"], ATLASLOOT_PVP_COLOR)
 
 --[[ template
@@ -162,3 +162,4 @@ data["LEGION7GEAR"] = {
 }
 --]]
 
+--@end-do-not-package@

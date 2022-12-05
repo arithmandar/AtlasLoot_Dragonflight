@@ -2,6 +2,10 @@
 Revision History:
 =================
 
+* v1.04 (Dec. 05, 2022)
+==========================
+- Added tabards, companions, and toys
+
 * v1.03 (Dec. 04, 2022)
 ==========================
 - Added mounts
