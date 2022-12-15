@@ -2,6 +2,10 @@
 Revision History:
 =================
 
+* v1.05 (Dec. 15, 2022)
+==========================
+- Added PvP Season 1 gears
+
 * v1.04 (Dec. 05, 2022)
 ==========================
 - Added tabards, companions, and toys
