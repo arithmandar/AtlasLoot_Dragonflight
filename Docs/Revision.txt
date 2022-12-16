@@ -2,6 +2,11 @@
 Revision History:
 =================
 
+* v1.06 (Dec. 16, 2022)
+==========================
+- Added PvP Season 1 gears: 
+  - Added Death Knight, Deamon Hunter, Mage, and Priest's gears
+
 * v1.05 (Dec. 15, 2022)
 ==========================
 - Added PvP Season 1 gears
