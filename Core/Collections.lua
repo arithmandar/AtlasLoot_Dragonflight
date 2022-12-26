@@ -88,7 +88,7 @@ data["DRAGONFACTIONS"] = {
 	}
 }
 ]]
---@do-not-package@
+
 data["FACTIONS"] = {
 	name = FACTION ,
 	ContentType = COLLECTION_CONTENT,
@@ -114,6 +114,8 @@ data["FACTIONS"] = {
     			{ 17, 198083, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:75" }, -- Expedition Supply Kit
 				{ 19, "f2507rep37" },
                 { 20, 194102, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:SereviteOre:5" }, -- Expedition Excavator
+                { 21, 194325, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:TallstriderSinew:5" }, -- Researcher's Magnifier
+                { 22, 194326, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:PrimalWool:3" }, -- Trusty Sweeper
 				{ 101, "f2507rep39" },
 				{ 102, 197360, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Renewed Proto-Drake: Spined Brow
                 { 103, 197363, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Renewed Proto-Drake: Maned Crest
@@ -126,67 +128,75 @@ data["FACTIONS"] = {
                 { 110, 194614, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Design: Keen Neltharite
                 { 111, 199811, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Cloak - Graceful Avoidance
                 { 112, 199812, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Boots - Rider's Reassurance
-				{ 114, "f2507rep41" },
-    			{ 115, 200738, [PRICE_EXTRA_ITTYPE] = "Neltharite:3:dragonSupplies:100" }, -- Onyx Gem Cluster Map
-				{ 116, "f2507rep42" },
-    			{ 117, 198734, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Relic Handler's Gloves
-				{ 119, "f2507rep43" },
-                { 120, 198101, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Recipe: Salad on the Side
-                { 121, 194632, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Design: Idol of the Lifebinder
-                { 122, 194635, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Design: Idol of the Earth Warder
-				{ 124, "f2507rep44" },
-    			{ 125, 198775, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:TatteredWildercloth:40" }, -- Ensemble: Renowned Expeditioner's Cloth Armor
-				{ 201, "f2507rep45" },
-                { 202, 197402, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Renewed Proto-Drake: Spiked Club Tail
-                { 203, 197374, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Renewed Proto-Drake: Swept Horns
-                { 204, 197395, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Renewed Proto-Drake: Harrier Pattern
-                { 205, 198783, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Schematic: Spring-Loaded Khaz'gorite Fabric Cutters
-                { 206, 198782, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Schematic: Bottomless Mireslush Ore Satchel
-                { 207, 194661, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Design: Magnificent Margin Magnifier
-                { 208, 194291, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Master's Wildercloth Fishing Cap
-                { 209, 194289, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Master's Wildercloth Chef's Hat
-                { 210, 194295, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Explorer's Banner of Geology
-                { 211, 194294, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Explorer's Banner of Herbology
-                { 212, 198901, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:25" }, -- Technique: Renewed Proto-Drake: Spined Crest
-				{ 216, "f2507rep47" },
-                { 217, 198720, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:TatteredWildercloth:20:SpoolofWilderthread:2" }, -- Soft Purple Pillow
-                { 218, 198721, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:TatteredWildercloth:20:SpoolofWilderthread:2" }, -- Skinny Reliquary Pillow
-                { 219, 198722, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:TatteredWildercloth:20:SpoolofWilderthread:2" }, -- Small Triangular Pillow
-                { 220, 194281, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Cold Cushion
-                { 221, 194268, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Dragonscale Expedition's Expedition Tent
-				{ 223, "f2507rep48" },
-    			{ 224, 198738, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Dragonscale Expedition Leggings
-				{ 226, "f2507rep49" },
-                { 227, 194285, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Azureweave Expedition Pack
-                { 228, 198788, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200" }, -- Technique: Contract: Dragonscale Expedition
-				{ 301, "f2507rep50" },
-                { 302, 198727, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:15" }, -- Expedition Explosives
-				{ 304, "f2507rep51" },
-                { 305, 198796, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:1000" }, -- Quack-E Quack Modulator
-                { 306, 198785, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Schematic: Quack-E
-                { 307, 194283, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Duck-Stuffed Duck Lovie
-                { 308, 198909, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Technique: Illusion Parchment: Magma Missile
-				{ 310, "f2507rep52" },
-                { 311, 197010, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:AwakenedFire:1" }, -- Cliffside Wylderdrake: Red Scales
-                { 312, 197144, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:AwakenedFire:1" }, -- Highland Drake: Red Scales
-                { 313, 197614, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:AwakenedFire:1" }, -- Windborne Velocidrake: Red Scales
+				{ 116, "f2507rep41" },
+				{ 117, 198725, "pet3381", [PRICE_EXTRA_ITTYPE] = "IridescentPlume:3:TallstriderSinew:5:dragonSupplies:150" }, -- Gray Marmoni
+				{ 118, 198726, "pet3380", [PRICE_EXTRA_ITTYPE] = "IridescentPlume:3:TallstriderSinew:5:dragonSupplies:150" }, -- Black Skitterbug
+				{ 120, "f2507rep42" },
+    			{ 121, 198734, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Relic Handler's Gloves
+    			{ 122, 198735, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Relic Handler's Gloves
+    			{ 123, 198736, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Relic Handler's Grips
+    			{ 124, 198737, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Relic Handler's Gauntlets
+				{ 126, "f2507rep43" },
+                { 127, 198101, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Recipe: Salad on the Side
+                { 128, 194632, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Design: Idol of the Lifebinder
+                { 129, 194635, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Design: Idol of the Earth Warder
+				{ 201, "f2507rep44" },
+    			{ 202, 198775, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:TatteredWildercloth:40" }, -- Ensemble: Renowned Expeditioner's Cloth Armor
+    			{ 203, 198776, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:ResilientLeather:20" }, -- Ensemble: Renowned Expeditioner's Leather Armor
+    			{ 204, 198777, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:AdamantScales:20" }, -- Ensemble: Renowned Expeditioner's Mail Armor
+    			{ 205, 198778, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:SereviteOre:20" }, -- Ensemble: Renowned Expeditioner's Plate Armor
+				{ 207, "f2507rep45" },
+                { 208, 197402, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Renewed Proto-Drake: Spiked Club Tail
+                { 209, 197374, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Renewed Proto-Drake: Swept Horns
+                { 210, 197395, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Renewed Proto-Drake: Harrier Pattern
+                { 211, 198783, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Schematic: Spring-Loaded Khaz'gorite Fabric Cutters
+                { 212, 198782, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Schematic: Bottomless Mireslush Ore Satchel
+                { 213, 194661, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Design: Magnificent Margin Magnifier
+                { 214, 194291, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Master's Wildercloth Fishing Cap
+                { 215, 194289, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Master's Wildercloth Chef's Hat
+                { 216, 194295, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Explorer's Banner of Geology
+                { 217, 194294, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Explorer's Banner of Herbology
+                { 218, 198901, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:25" }, -- Technique: Renewed Proto-Drake: Spined Crest
+				{ 220, "f2507rep47" },
+                { 221, 198720, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:TatteredWildercloth:20:SpoolofWilderthread:2" }, -- Soft Purple Pillow
+                { 222, 198721, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:TatteredWildercloth:20:SpoolofWilderthread:2" }, -- Skinny Reliquary Pillow
+                { 223, 198722, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:TatteredWildercloth:20:SpoolofWilderthread:2" }, -- Small Triangular Pillow
+                { 224, 194281, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Cold Cushion
+                { 225, 194268, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Dragonscale Expedition's Expedition Tent
+				{ 301, "f2507rep48" },
+    			{ 302, 198738, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Dragonscale Expedition Leggings
+    			{ 303, 198739, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Dragonscale Expedition Breeches
+    			{ 304, 198740, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Dragonscale Expedition Greaves
+    			{ 305, 198741, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Dragonscale Expedition Legguards
+				{ 307, "f2507rep49" },
+                { 308, 198728, [PRICE_EXTRA_ITTYPE] = "TatteredWildercloth:20:dragonSupplies:150" }, -- Explorer's League Banner
+                { 309, 198729, [PRICE_EXTRA_ITTYPE] = "TatteredWildercloth:20:dragonSupplies:150" }, -- Reliquary Banner
+				{ 310, 198730 }, -- Dragonscale Expedition Tabard
+                { 311, 194285, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Azureweave Expedition Pack
+                { 312, 198788, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200" }, -- Technique: Contract: Dragonscale Expedition
+				{ 314, "f2507rep50" },
+                { 315, 198727, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:15" }, -- Expedition Explosives
+				{ 316, "f2507rep51" },
+    			{ 317, 199062, }, -- Ruby Gem Cluster Map
+    			{ 318, 200738, [PRICE_EXTRA_ITTYPE] = "Neltharite:3:dragonSupplies:100" }, -- Onyx Gem Cluster Map
+                { 319, 198796, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:1000" }, -- Quack-E Quack Modulator
+                { 320, 198785, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Schematic: Quack-E
+                { 321, 194283, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Duck-Stuffed Duck Lovie
+                { 322, 198909, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Technique: Illusion Parchment: Magma Missile
+--                { 323, 198780,  }, -- Schematic: Expedition Multi-Toolbox
+				{ 324, "f2507rep52" },
+                { 325, 197010, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:AwakenedFire:1" }, -- Cliffside Wylderdrake: Red Scales
+                { 326, 197144, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:AwakenedFire:1" }, -- Highland Drake: Red Scales
+                { 327, 197614, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:AwakenedFire:1" }, -- Windborne Velocidrake: Red Scales
+				{ 401, "f2507rep55" },
+				{ 402, 197921,  }, -- Primal Infusion
+				{ 403, 192761, "mount", [PRICE_EXTRA_ITTYPE] = "ContouredFowlfeathe:20:IridescentPlume:5:dragonSupplies:750" }, -- Tamed Skitterfly
+				{ 404, 192762, "mount", [PRICE_EXTRA_ITTYPE] = "ContouredFowlfeathe:20:IridescentPlume:5:dragonSupplies:750" }, -- Azure Skitterfly
+				{ 405, 192764, "mount" }, -- Verdant Skitterfly
 
-                { 401, 198854, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:15" }, -- Archeologist Artifact Notes
-    			{ 402, 198735, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Relic Handler's Gloves
-    			{ 403, 198736, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Relic Handler's Grips
-    			{ 404, 198737, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Relic Handler's Gauntlets
-    			{ 405, 198739, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Dragonscale Expedition Breeches
-    			{ 406, 198740, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Dragonscale Expedition Greaves
-    			{ 407, 198741, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Dragonscale Expedition Legguards
-                { 408, 194325, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:TallstriderSinew:5" }, -- Researcher's Magnifier
-                { 409, 194326, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:PrimalWool:3" }, -- Trusty Sweeper
-                { 410, 198729, [PRICE_EXTRA_ITTYPE] = "TatteredWildercloth:20:dragonSupplies:150" }, -- Reliquary Banner
-                { 411, 198728, [PRICE_EXTRA_ITTYPE] = "TatteredWildercloth:20:dragonSupplies:150" }, -- Explorer's League Banner
-    			{ 412, 198776, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:ResilientLeather:20" }, -- Ensemble: Renowned Expeditioner's Leather Armor
-    			{ 413, 198777, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:AdamantScales:20" }, -- Ensemble: Renowned Expeditioner's Mail Armor
-    			{ 414, 198778, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:SereviteOre:20" }, -- Ensemble: Renowned Expeditioner's Plate Armor
 			},
 		},
+--@do-not-package@
 		{ -- Maruuk Centaur
 			FactionID = 2503,
 			CoinTexture = "Reputation",
@@ -269,13 +279,27 @@ data["FACTIONS"] = {
 			FactionID = 2510,
 			CoinTexture = "Reputation",
 			[NORMAL_DIFF] = {
-				{ 1, "f2510rep5" }, -- Friendly
+				{ 1, "f2510rep33" },
+				{ 2, 199649, [PRICE_EXTRA_ITTYPE] = "SereviteOre:3:dragonSupplies:50" }, -- Dragon Tea Set
 				
-				{ 5, "f2510rep6" }, -- Honored
+				{ 5, "f2510rep34" },
 				
-				{ 9, "f2510rep7" }, -- Revered
+				{ 9, "f2510rep35" },
 				
-				{ 16, "f2510rep8" }, -- Exalted
+				{ 16, "f2510rep36" },
+			},
+		},
+		{ -- Artisan's Consortium - Dragon Isles Branch
+			FactionID = 2544,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2544rep5" }, -- Friendly
+				
+				{ 5, "f2544rep6" }, -- Honored
+				
+				{ 9, "f2544rep7" }, -- Revered
+				
+				{ 16, "f2544rep8" }, -- Exalted
 			},
 		},
 		{ -- Iskaara Tuskarr
@@ -343,9 +367,9 @@ data["FACTIONS"] = {
 				{ 16, "f2522rep8" }, -- Exalted
 			},
 		},
+--@end-do-not-package@
 	}
 }
---@end-do-not-package@
 
 data["MOUNTS"] = {
 	name = AL["Mounts"],
