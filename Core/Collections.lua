@@ -348,72 +348,124 @@ data["FACTIONS"] = {
 				{ 621, 199739, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:200865:1:201404:5" }, -- Emerald Dragonflame Blade
 			},
 		},
---@do-not-package@
 		{ -- Maruuk Centaur
 			FactionID = 2503,
 			CoinTexture = "Reputation",
 			[NORMAL_DIFF] = {
-				{  1, "f2503rep5" }, -- Friendly
-				{  2, 191547, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Recipe: Alacritous Alchemist Stone
-				{  3, 191588, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Recipe: Exultant Incense
-				{  4, 193618, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150:ResilientLeatherr:20:201401:5" }, -- Hoofhelper
-				{  5, 193870, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Pattern: Allied Legguards of Sansok Khan
-				{  6, 193878, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Pattern: Ancestor's Dew Drippers
-				{  7, 194099, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:30" }, -- Shikaar Hunting Horn
-				{  8, 194477, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Runeaxe
-				{  9, 194478, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Facesmasher
-				{ 10, 194480, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Halberd
-				{ 11, 194497, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Khaz'gorite Skinning Knife
-				{ 12, 194499, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Khaz'gorite Leatherworker's Knife
-				{ 13, 197011, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:190327:1" }, -- Cliffside Wylderdrake: Green Scales
-				{ 14, 197143, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:190327:1" }, -- Highland Drake: Green Scales
-				{ 15, 197596, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Windborne Velocidrake: Horned Jaw
-				{ 16, 197610, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Windborne Velocidrake: Yellow Horns
-				{ 17, 197618, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Windborne Velocidrake: Long Snout
-				{ 18, 197623, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Windborne Velocidrake: Spiked Tail
-				{ 19, 197982, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Finished Prototype Explorer's Barding
-				{ 20, 198402, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:190396:2" }, -- Maruuk Cooking Pot
-				{ 21, 198457, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Masterwork Smock
-				{ 22, 198462, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Flameproof Apron
-				{ 23, 198463, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Expert Alchemist's Hat
-				{ 24, 198464, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Reinforced Pack
-				{ 25, 198713, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Prototype Explorer's Barding Framework
-				{ 26, 198902, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:25" }, -- Technique: Windborne Velocidrake: Black Fur
-				{ 27, 198937, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Technique: Contract: Maruuk Centaur
-				{ 28, 199813, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Chest - Sustained Strength
-				{ 29, 199814, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Boots - Plainsrunner's Breeze
-				{ 30, 200457, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Boots
-				{ 101, 200458, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Greaves
-				{ 102, 200459, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Slippers
-				{ 103, 200460, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Moccasins
-				{ 104, 200464, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Warrior's Chestplate
-				{ 105, 200465, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Harrier's Hauberk
-				{ 106, 200466, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Scout's Vest
-				{ 107, 200467, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Spiritual Vestments
-				{ 108, 200481, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Ohn'ir Midnight Helm
-				{ 109, 200482, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Harrier's Visor
-				{ 110, 200483, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:190396:10:201405:3" }, -- Nokhud Battle Helm
-				{ 111, 200484, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Ohn'ir Dawnlight Hat
-				{ 112, 200485, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Ohn'ir Dusklight Cap
-				{ 113, 200486, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Ohn'ir Daylight Visor
-				{ 114, 200487, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Hunter's Visor
-				{ 115, 200488, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Huntmaster's Visor
-				{ 116, 200489, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Scout's Visor
-				{ 117, 200490, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:190396:10:201405:3" }, -- Nokhud Reaver's Helm
-				{ 118, 200491, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:190396:10:201405:3" }, -- Nokhud Champion's Helm
-				{ 119, 200492, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:190396:10:201405:3" }, -- Nokhud Warlord's Helm
-				{ 120, 200550, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:193217:2" }, -- Very Comfortable Pelt
-				{ 121, 200551, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:193217:2" }, -- Comfortable Pile of Pelts
-				{ 122, 200613, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Aylaag Windstone Fragment
-				{ 123, 201323, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50:OccasionalSand:1" }, -- Essence of Awakening
-				
-				{ 201, "f2503rep6" }, -- Honored
-				
-				{ 301, "f2503rep7" }, -- Revered
-				
-				{ 401, "f2503rep8" }, -- Exalted
+				{   1, "f2503rep32" },
+				{   2, 200093, }, -- Centaur Hunting Trophy
+				{   4, "f2503rep33" },
+				{   5, 198402, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:190396:2" }, -- Maruuk Cooking Pot
+				{   6, 200550, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:193217:2" }, -- Very Comfortable Pelt
+				{   7, 200551, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:193217:2" }, -- Comfortable Pile of Pelts
+				{   9 , "f2503rep36" },
+				{  10, 197596, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Windborne Velocidrake: Horned Jaw
+				{  11, 197610, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Windborne Velocidrake: Yellow Horns
+				{  16, "f2503rep37" },
+				{  17, 200481, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Ohn'ir Midnight Helm
+				{  18, 200482, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Harrier's Visor
+				{  19, 200483, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:190396:10:201405:3" }, -- Nokhud Battle Helm
+				{  20, 200484, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Ohn'ir Dawnlight Hat
+				{  21, 200485, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Ohn'ir Dusklight Cap
+				{  22, 200486, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Ohn'ir Daylight Visor
+				{  23, 200487, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Hunter's Visor
+				{  24, 200488, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Huntmaster's Visor
+				{  25, 200489, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Scout's Visor
+				{  26, 200490, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:190396:10:201405:3" }, -- Nokhud Reaver's Helm
+				{  27, 200491, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:190396:10:201405:3" }, -- Nokhud Champion's Helm
+				{  28, 200492, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:190396:10:201405:3" }, -- Nokhud Warlord's Helm
+				{  29, 201323, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50:OccasionalSand:1" }, -- Essence of Awakening
+				{ 101, "f2503rep38" },
+				{ 102, 193618, "pet3317", [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150:ResilientLeatherr:20:201401:5" }, -- Hoofhelper
+				{ 103, 199813, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Chest - Sustained Strength
+				{ 104, 199814, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Boots - Plainsrunner's Breeze
+				{ 106, "f2503rep39" },
+				{ 107, 200276, "pet3311" }, -- Ohuna Companion
+				{ 108, 200290, "pet3325" }, -- Bakar Companion
+				{ 109, 192799, "mount" }, -- Lizi's Reins
+				{ 116, "f2503rep41" },
+				{ 117, 200613, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Aylaag Windstone Fragment
+				{ 118, 200457, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Boots
+				{ 119, 200458, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Greaves
+				{ 120, 200459, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Slippers
+				{ 121, 200460, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Ohn'ahran Plainswalker Moccasins
+				{ 201, "f2503rep43" },
+				{ 202, 200493, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20:201401:2" }, -- Ohn'ir Daylight Shoulderpads
+				{ 203, 200494, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20" }, -- Shikaar Scout's Shoulderpads
+				{ 204, 200495, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20:201405:3" }, -- Nokhud Warlord's Shoulderpads
+				{ 205, 200496, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20" }, -- Shikaar Huntmaster's Shoulderpads
+				{ 206, 200487, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Hunter's Visor
+				{ 207, 200488, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201401:2:201405:3" }, -- Shikaar Huntmaster's Visor
+				{ 208, 200499, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20:201405:3" }, -- Nokhud Battle Shoulderpads
+				{ 209, 200500, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20:201405:3" }, -- Nokhud Champion's Shoulderpads
+				{ 210, 200501, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20:201405:3" }, -- Nokhud Reaver's Shoulderpads
+				{ 211, 200502, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20:201401:2" }, -- Ohn'ir Midnight Shoulderpads
+				{ 212, 200503, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20:201401:2" }, -- Ohn'ir Dusklight Shoulderpads
+				{ 213, 200504, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:193210:20:201401:2" }, -- Ohn'ir Dawnlight Shoulderpads
+				{ 214, 191547, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Recipe: Alacritous Alchemist Stone
+				{ 215, 194477, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Runeaxe
+				{ 216, 194478, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Facesmasher
+				{ 217, 194480, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Plans: Obsidian Seared Halberd
+				{ 218, 193870, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Pattern: Allied Legguards of Sansok Khan
+				{ 219, 193878, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Pattern: Ancestor's Dew Drippers
+				{ 221, "f2503rep44" },
+				{ 222, 194885 }, -- Ohuna Perch
+				{ 224, "f2503rep45" },
+				{ 225, 197618, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Windborne Velocidrake: Long Snout
+				{ 226, 197623, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Windborne Velocidrake: Spiked Tail
+				{ 227, 198902, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:25" }, -- Technique: Windborne Velocidrake: Black Fur
+				{ 301, "f2503rep47" },
+				{ 302, 200510, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:190396:5" }, -- Huntstrider Spear
+				{ 303, 200511, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:188658:5" }, -- Stonework Greatspear
+				{ 304, 200512, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:190396:5" }, -- Teerai Warspear
+				{ 305, 200517, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:188658:5" }, -- Nokhud Warspear
+				{ 306, 200518, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:188658:5" }, -- Nokhud Goliath's Spear
+				{ 307, 200520, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201402:1" }, -- Mammothbone Knife
+				{ 308, 200521, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201402:1" }, -- Maruuk Boneblade
+				{ 309, 200522, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:190396:10:201404:5" }, -- Maruukai Smith's Tongs
+				{ 310, 200523, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201405:3:201404:5" }, -- Smith's Stoneworked Mallet
+				{ 311, 200524, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:190396:10:201404:5" }, -- Nokhud Warhammer
+				{ 312, 200525, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201405:3:201404:5" }, -- Massive Stone Sledgehammer
+				{ 313, 200534, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:188658:5:201405:3" }, -- Toghus Poleaxe
+				{ 316, "f2503rep48" },
+				{ 317, 194496, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Khaz'gorite Pickaxe
+				{ 318, 194497, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Khaz'gorite Skinning Knife
+				{ 319, 194499, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Khaz'gorite Leatherworker's Knife
+				{ 320, 198457, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Masterwork Smock
+				{ 321, 198462, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Flameproof Apron
+				{ 322, 198463, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Expert Alchemist's Hat
+				{ 323, 198464, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Reinforced Pack
+				{ 325, "f2503rep49" },
+				{ 326, 192523, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:190327:1" }, -- Renewed Proto-Drake: Green Scales
+				{ 327, 197143, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:190327:1" }, -- Highland Drake: Green Scales
+				{ 328, 197011, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:190327:1" }, -- Cliffside Wylderdrake: Green Scales
+				{ 401, "f2503rep51" },
+				{ 402, 200543, [PRICE_EXTRA_ITTYPE] = "money:45" }, -- Clan Teerai Pennant
+				{ 403, 200545, [PRICE_EXTRA_ITTYPE] = "money:45" }, -- Clan Shikaar Pennant
+				{ 404, 200546, [PRICE_EXTRA_ITTYPE] = "money:45" }, -- Clan Nokhud Pennant
+				{ 405, 200547, [PRICE_EXTRA_ITTYPE] = "money:45" }, -- Clan Ohn'ir Pennant
+				{ 407, "f2503rep52" },
+				{ 408, 191588, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Recipe: Exultant Incense
+				{ 409, 198713, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Plans: Prototype Explorer's Barding Framework
+				{ 410, 198937, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Technique: Contract: Maruuk Centaur
+				{ 411, 197982, [PRICE_EXTRA_ITTYPE] = "money:1600000" }, -- Pattern: Finished Prototype Explorer's Barding
+				{ 413, "f2503rep53" },
+				{ 414, 194099, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:30" }, -- Shikaar Hunting Horn
+				{ 416, "f2503rep54" },
+				{ 417, 200464, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Warrior's Chestplate
+				{ 418, 200465, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Harrier's Hauberk
+				{ 419, 200466, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Scout's Vest
+				{ 420, 200467, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Maruuk Spiritual Vestments
+				{ 422, "f2503rep55" },
+				{ 423, 197921,  }, -- Primal Infusion
+--[[				
+				{   1, 200539, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:188658:5:193210:20" }, -- Khansguard Shield
+				{   1, 200540, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:194863:10:201405:3" }, -- Improvised Maruuk Barrier
+				{   1, 200541, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:188658:5:201405:3" }, -- Fur-Lined Safeguard
+]]
 			},
 		},
+--@do-not-package@
 		{ -- Clan Shikaar
 			FactionID = 2509,
 			CoinTexture = "Reputation",

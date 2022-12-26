@@ -2,6 +2,10 @@
 Revision History:
 =================
 
+* v1.10 (Dec. 27, 2022)
+==========================
+- Added faction items from Maruuk Centaur
+
 * v1.09 (Dec. 26, 2022)
 ==========================
 - Added faction items from Valdrakken Accord
