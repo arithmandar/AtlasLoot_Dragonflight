@@ -465,6 +465,136 @@ data["FACTIONS"] = {
 ]]
 			},
 		},
+		{ -- Iskaara Tuskarr
+			FactionID = 2511,
+			CoinTexture = "Reputation",
+			[NORMAL_DIFF] = {
+				{ 1, "f2511rep32" },
+				{ 2, 200071 }, -- Sacred Tuskarr Totem
+				{ 4, "f2511rep34" },
+				{ 5, 199892, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:190396:2" }, -- Tuskarr Traveling Soup Pot
+				{ 6, 199650, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:201400:1" }, -- Whale Bone Tea Set
+				{ 7, 200748, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150:190396:3" }, -- Tuskarr Ulu Knife
+				{ 8, 200749, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150:194863:1" }, -- Tuskarr Clobbering Board
+				{ 10, "f2511rep36" },
+				{ 11, 199531, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201405:3:193050:20" }, -- Red Stocking Cap
+				{ 12, 199532, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201405:3:193050:20" }, -- Grey Stocking Cap
+				{ 13, 199533, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201405:3:193050:20" }, -- Green Stocking Cap
+				{ 14, 199534, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201405:3:193050:20" }, -- Blue Stocking Cap
+				{ 15, 199535, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201405:3:193050:20" }, -- Crimson Ear Warmer
+				{ 16, 199536, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201405:3:193050:20" }, -- Ocean Grey Ear Warmer
+				{ 17, 199537, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201405:3:193050:20" }, -- Forest Green Ear Warmer
+				{ 18, 199538, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200:201405:3:193050:20" }, -- Azure Ear Warmer
+				{ 20, "f2511rep37" },
+				{ 21, 197101, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Highland Drake: Bushy Brow
+				{ 22, 197114, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Highland Drake: Multi-Horned Head
+				{ 23, 197132, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Highland Drake: Spiked Cheek
+				{ 25, "f2511rep39" },
+				{ 26, 193225, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150:201402:1:201404:5" }, -- Whiskuk
+				{ 27, 193837, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150:194863:1:201404:5" }, -- Backswimmer Timbertooth
+				{ 101, "f2511rep40" },
+				{ 102, 199815, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Cloak - Regenerative Leech
+				{ 103, 199816, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Formula: Enchant Chest - Accelerated Agility
+				{ 104, 194602, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Design: Sensei's Alexstraszite
+				{ 105, 194603, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Design: Radiant Alexstraszite
+				{ 106, 194610, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Design: Keen Ysemerald
+				{ 107, 194611, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Design: Energized Ysemerald
+				{ 108, 194726, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:50" }, -- Design: Kalu'ak Figurine
+				{ 110, "f2511rep42" },
+				{ 111, 199872, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:75:193050:10" }, -- Tuskarr Trader's Cloak
+				{ 112, 199877, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:201405:3:201403:2:193210:20" }, -- Ensemble: Tuskarr Trader's Leather Armor
+				{ 116, "f2511rep43" },
+				{ 117, 197123, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Highland Drake: Thorn Horns
+				{ 118, 197139, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Highland Drake: Large Spotted Pattern
+				{ 119, 197153, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100" }, -- Highland Drake: Bladed Tail
+				{ 120, 198894, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:25" }, -- Technique: Highland Drake: Black Hair
+				{ 122, "f2511rep44" },
+				{ 123, 199884, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Tuskarr Crafter's Bindings
+				{ 124, 199885, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Reinforced Fisherman's Vambraces
+				{ 125, 199886, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Tuskarr Sharkguard Wristguards
+				{ 126, 199887, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Tuskarr Trapper's Bracers
+				{ 201, "f2511rep45" },
+				{ 202, 193875, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Pattern: Allied Heartwarming Fur Coat
+				{ 203, 193876, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Pattern: Snowball Makers
+				{ 204, 194633, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Design: Idol of the Spell-Weaver
+				{ 205, 194634, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Design: Idol of the Dreamer
+				{ 206, 198102, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400" }, -- Recipe: Impossibly Sharp Cutting Knife
+				{ 208, "f2511rep46" },
+				{ 209, 199852, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194730:5:201404:5" }, -- Rustic Fisherman's Pack
+				{ 210, 199853, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194969:5:201404:5" }, -- Tan Fisherman's Pack
+				{ 211, 199854, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194968:5:201404:5" }, -- Dark Fisherman's Pack
+				{ 212, 199855, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194967:5:201404:5" }, -- Burgundy Fisherman's Pack
+				{ 213, 199856, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:201403:2:201404:5" }, -- Rustic Tuskarr Traders Pack
+				{ 214, 199857, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:201403:2:201404:5" }, -- Tan Tuskarr Traders Pack
+				{ 215, 199858, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:201403:2:201404:5" }, -- Dark Tuskarr Traders Pack
+				{ 216, 199859, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:201403:2:201404:5" }, -- Burgundy Tuskarr Traders Pack
+				{ 217, 199860, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:193210:10:201404:5" }, -- Rustic Tuskarr Backpack
+				{ 218, 199861, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:193210:10:201404:5" }, -- Tan Tuskarr Backpack
+				{ 219, 199862, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:193210:10:201404:5" }, -- Dark Tuskarr Backpack
+				{ 220, 199863, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:193210:10:201404:5" }, -- Burgundy Tuskarr Backpack
+				{ 222, "f2511rep47" },
+				{ 223, 199894, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:194730:10:201404:5" }, -- Fisherman's Folly
+				{ 224, 199896, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:194966:5:197756:10" }, -- Rubbery Fish Head
+				{ 301, "f2511rep48" },
+				{ 302, 194660, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Design: Fine-Print Trifocals
+				{ 303, 194663, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Design: Resonant Focus
+				{ 304, 198458, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Resplendent Cover
+				{ 305, 198459, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Lavish Floral Pack
+				{ 306, 198461, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Shockproof Gloves
+				{ 307, 198465, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500" }, -- Pattern: Expert Skinner's Cap
+				{ 309, "f2511rep49" },
+				{ 310, 197012, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:190329:1" }, -- Cliffside Wylderdrake: Blue Scales
+				{ 311, 197390, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:190329:1" }, -- Renewed Proto-Drake: Blue Scales
+				{ 312, 197612, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:190329:1" }, -- Windborne Velocidrake: Blue Scales
+				{ 314, "f2511rep51" },
+				{ 315, 198731 }, -- Iskaara Tuskarr Tabard
+				{ 316, "f2511rep52" },
+				{ 317, 194311, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Tuskarr Beanbag
+				{ 318, 199888, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Tuskarr Trapper's Spaulders
+				{ 319, 199889, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Tuskarr Boneplate Pauldrons
+				{ 320, 199890, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Tuskarr Crafter's Mantle
+				{ 321, 199891, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:150" }, -- Tuskarr Sharkguard Shoulderguards
+				{ 323, "f2511rep53" },
+				{ 324, 199897, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:100:193210:10:197756:10" }, -- Blue-Covered Beanbag
+				{ 401, "f2511rep54" },
+				{ 402, 199878, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201405:3:201400:2" }, -- Tuskarr Timber Splitter
+				{ 403, 199879, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201405:3:201400:2" }, -- Tuskarr Fisherman's Dagger
+				{ 404, 199880, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201400:2:201399:1" }, -- Tuskarr Leviathan's Hook
+				{ 405, 199881, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201400:2:201399:1" }, -- Tuskarr Fisherman's Harpoon
+				{ 406, 199882, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:194863:3:201405:3" }, -- Tuskarr Mystic's Stave
+				{ 407, 199883, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:600:201400:2:201399:1" }, -- Tuskarr Sharktooth Bolthrower
+				{ 409, "f2511rep55" },
+				{ 410, 198872, "mount", [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:201403:2:201400:2" }, -- Brown Scouting Ottuk
+				{ 411, 200118, "mount", [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750:201403:2:201400:2" }, -- Yellow Scouting Ottuk
+				{ 412, 198940, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:200" }, -- Technique: Contract: Iskaara Tuskarr
+				{ 416, "f2511rep56" },
+				{ 417, 198827, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:194863:5:194123:5" }, -- Magical Snow Sled
+				{ 418, 199899, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:400:194863:5:201403:2" }, -- Iskaara Tug Sled
+				{ 501, "f2511rep58" },
+				{ 502, 199539, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201405:3:193210:10" }, -- Blue Tufted Shoulderpads
+				{ 503, 199540, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201405:3:193210:10" }, -- Green Tufted Shoulderpads
+				{ 504, 199541, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201405:3:193210:10" }, -- Grey Tufted Shoulderpads
+				{ 505, 199542, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201405:3:193210:10" }, -- Red Tufted Shoulderpads
+				{ 506, 199543, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201400:2:193210:10" }, -- Azure Depths Shoulderguards
+				{ 507, 199544, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201400:2:193210:10" }, -- Murky Depths Shoulderguards
+				{ 508, 199545, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201400:2:193210:10" }, -- Grey Depths Shoulderguards
+				{ 509, 199546, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201400:2:193210:10" }, -- Crimson Depths Shoulderguards
+				{ 510, 199547, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201405:3:201399:1" }, -- Spine Reinforced Spaulders
+				{ 511, 199548, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201405:3:201399:1" }, -- Rugged Seaspawn Spaulders
+				{ 512, 199549, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201405:3:201399:1" }, -- Depth Delvers Spaulders
+				{ 513, 199550, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:250:201405:3:201399:1" }, -- Bloody Shorestalker's Spaulders
+				{ 516, "f2511rep59" },
+				{ 517, 198337, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194969:20:201402:1" }, -- Azure Paw Pack
+				{ 518, 198338, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194968:20:201402:1" }, -- Black Print Paw Pack
+				{ 519, 198339, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194966:20:201402:1" }, -- Dark Blue Paw Pack
+				{ 520, 198340, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194967:20:201402:1" }, -- Red Print Paw Pack
+				{ 521, 198341, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:500:194730:20:201402:1" }, -- Tan Paw Pack
+				{ 522, 197981, [PRICE_EXTRA_ITTYPE] = "dragonSupplies:750" }, -- Pattern: Finished Prototype Regal Barding
+				{ 524, "f2511rep60" },
+				{ 525, 201425, "mount", [PRICE_EXTRA_ITTYPE] = "dragonSupplies:1000:201403:5:201400:5" }, -- Yellow War Ottuk
+				{ 526, 201426, "mount", [PRICE_EXTRA_ITTYPE] = "dragonSupplies:1000:201403:5:201400:5" }, -- Brown War Ottuk
+			},
+		},
 --@do-not-package@
 		{ -- Clan Shikaar
 			FactionID = 2509,
@@ -490,19 +620,6 @@ data["FACTIONS"] = {
 				{ 9, "f2544rep7" }, -- Revered
 				
 				{ 16, "f2544rep8" }, -- Exalted
-			},
-		},
-		{ -- Iskaara Tuskarr
-			FactionID = 2511,
-			CoinTexture = "Reputation",
-			[NORMAL_DIFF] = {
-				{ 1, "f2511rep5" }, -- Friendly
-				
-				{ 5, "f2511rep6" }, -- Honored
-				
-				{ 9, "f2511rep7" }, -- Revered
-				
-				{ 16, "f2511rep8" }, -- Exalted
 			},
 		},
 		{ -- Clan Aylaag
@@ -851,8 +968,8 @@ data["TIERSETS"] = {
 	name = AL["Tier Sets"],
 	ContentType = COLLECTION_CONTENT,
 	items = {
-		{	-- EVOKER
-			name = "|c"..RAID_CLASS_COLORS["EVOKER"]["colorStr"]..ALIL["EVOKER"],
+		{ -- EVOKER
+			name = ATLASLOOT_EVOKER_COLOR..ALIL["EVOKER"],
 			[NORMAL_DIFF] = {
 				{ 1, 200378 }, -- Hauberk of the Awakened
 				{ 2, 200379 }, -- Treads of the Awakened

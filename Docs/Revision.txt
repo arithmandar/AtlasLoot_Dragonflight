@@ -2,9 +2,9 @@
 Revision History:
 =================
 
-* v1.10 (Dec. 27, 2022)
+* v1.10 (Dec. 28, 2022)
 ==========================
-- Added faction items from Maruuk Centaur
+- Added faction items from Maruuk Centaur / Iskaara Tuskarr
 
 * v1.09 (Dec. 26, 2022)
 ==========================
