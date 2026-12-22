@@ -34,7 +34,7 @@
 #@end-debug@
 
 ## X-Category: Map
-## X-License: GPL v2
+## X-License: GPL-2.0-or-later
 
 ## X-AtlasLoot-LootModule: 1
 ## X-AtlasLoot-ModuleName: Dragonflight
